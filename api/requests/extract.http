@@ -1,0 +1,11 @@
+### Health check
+GET http://127.0.0.1:8000/api/health
+
+### Extract example
+POST http://127.0.0.1:8000/api/extract
+Content-Type: application/json
+x-api-key: supersecret
+
+{
+  "url": "https://medium.com/@krasniuk-ai/the-math-behind-the-singular-value-decomposition-a847abf22fc1"
+}

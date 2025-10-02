@@ -14,5 +14,8 @@ class HeuristicExtractor(BaseExtractor):
 
         h = html2text.HTML2Text()
         h.ignore_links = False
+        h.ignore_images = False       # 👈 include images
+        h.images_as_html = False      # 👈 render as Markdown ![]()
+        h.body_width = 0              # 👈 no forced wrapping
 
-        return h.handle(str(article))
+        return h.handle(str(article).strip())

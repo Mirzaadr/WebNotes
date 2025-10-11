@@ -1,11 +1,12 @@
 "use client"
 
-import { 
+import {
   Dialog,
   DialogContent,
+  DialogTitle,
   DialogHeader,
- } from "@/components/ui/dialog";
- import { Label } from "@/components/ui/label";
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { useSettings } from "@/lib/hooks/useSettings";
 import { ModeToggle } from "../ModeToggle";
 
@@ -14,10 +15,9 @@ const SettingsModal = () => {
   return (
     <Dialog open={settings.isOpen} onOpenChange={settings.onClose}>
       <DialogContent>
+        <DialogTitle hidden>Settings</DialogTitle>
         <DialogHeader className="border-b pb-3">
-          <h2 className="text-lg font-medium">
-            My Settings
-          </h2>
+          <h2 className="text-lg font-medium">My Settings</h2>
         </DialogHeader>
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-y-1">
@@ -30,7 +30,7 @@ const SettingsModal = () => {
         </div>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};
 
 export default SettingsModal;

@@ -22,7 +22,10 @@ const DocumentIdPage = ({
 }: DocumentIdPageProps) => {
   const resolvedParams = React.use(params);
   const { documentId } = resolvedParams;
-  const Editor = useMemo(() => dynamic(() => import("@/components/Editor"), { ssr: false }), []);
+  const Editor = useMemo(
+    () => dynamic(() => import("@/components/Editor"), { ssr: false }),
+    []
+  );
   const { data: document } = useQuery({
     queryKey: ['document', documentId],
     queryFn: async () => {

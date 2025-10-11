@@ -18,7 +18,10 @@ const PreviewPage = ({
   params,
 }: PreviewPageProps) => {
   const resolvedParams = use(params);
-  const Editor = useMemo(() => dynamic(() => import("@/components/Editor"), { ssr: false }), []);
+  const Editor = useMemo(
+    () => dynamic(() => import("@/components/Editor"), { ssr: false }),
+    []
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [document, setDocument] = useState<Document | null>(null);
   

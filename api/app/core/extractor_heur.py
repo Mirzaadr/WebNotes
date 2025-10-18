@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 import html2text
-from app.core.extractor_base import BaseExtractor
+from ..core.extractor_base import BaseExtractor
 
 class HeuristicExtractor(BaseExtractor):
     def extract(self, html: str) -> str:

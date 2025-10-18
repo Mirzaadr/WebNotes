@@ -1,8 +1,8 @@
-fastapi
-uvicorn
-requests
-beautifulsoup4
-html2text
-pydantic
-pydantic-settings
-python-dotenv
+fastapi==0.119.0
+uvicorn==0.37.0
+requests==2.32.5
+beautifulsoup4==4.14.2
+html2text==2025.4.15
+pydantic==2.12.3
+pydantic-settings==2.11.0
+python-dotenv==1.1.1

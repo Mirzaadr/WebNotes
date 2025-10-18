@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 import requests
-from app.core.security import verify_api_key
-from app.core.extractor_heur import HeuristicExtractor
+from ..core.security import verify_api_key
+from ..core.extractor_heur import HeuristicExtractor
 
 router = APIRouter()
 extractor = HeuristicExtractor()

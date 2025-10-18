@@ -1,11 +1,12 @@
 from fastapi import FastAPI
-from app.api import routes_extract, health_check
+from .app.api import health_check, routes_extract
 
 
 app = FastAPI(
   title="Web2Markdown API",
   version="1.0.0",
-  description="Extract webpage content and return as Markdown"
+  description="Extract webpage content and return as Markdown",
+  docs_url="/api/py/docs"
 )
 
 # Register routes

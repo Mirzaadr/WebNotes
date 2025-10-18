@@ -10,5 +10,5 @@ app = FastAPI(
 )
 
 # Register routes
-app.include_router(routes_extract.router, prefix="/api", tags=["extract"])
-app.include_router(health_check.router, prefix="/api", tags=["health"])
+app.include_router(routes_extract.router, prefix="/api/py", tags=["extract"])
+app.include_router(health_check.router, prefix="/api/py", tags=["health"])

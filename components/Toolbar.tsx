@@ -2,12 +2,13 @@ import { ComponentRef, useRef, useState } from "react";
 import { Document } from "@prisma/client";
 import IconPicker from "@/components/IconPicker";
 import { Button } from "@/components/ui/button";
-import { ImageIcon, Smile, X } from "lucide-react";
+import { ImageIcon, Link2Icon, LinkIcon, Smile, X } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { removeDocumentIcon, updateDocument } from "@/lib/data/documents";
 import { queryClient } from "./providers/QueryProviders";
-import TextareaAutosize from 'react-textarea-autosize';
+import TextareaAutosize from "react-textarea-autosize";
 import { useCoverImage } from "@/lib/hooks/useCoverImage";
+import { useGeneratePage } from "@/lib/hooks/useGeneratePage";
 
 interface ToolbarProps {
   initialData: Document;
@@ -19,20 +20,24 @@ const Toolbar = ({ initialData, preview }: ToolbarProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialData.title);
   const coverImage = useCoverImage();
+  const generatePage = useGeneratePage();
 
   const update = useMutation({
     mutationFn: (args: {
-      id: string
-      title?: string
-      content?: string
-      coverImage?: string
-      icon?: string
-      isPublished?: boolean
+      id: string;
+      title?: string;
+      content?: string;
+      coverImage?: string;
+      icon?: string;
+      isPublished?: boolean;
     }) => updateDocument(args),
-    onSuccess: () => Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['documents'] }),
-      queryClient.invalidateQueries({ queryKey: ['document', initialData.id] }),
-    ]),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["documents"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["document", initialData.id],
+        }),
+      ]),
   });
   const removeIcon = useMutation({
     mutationFn: (args: { id: string }) => removeDocumentIcon(args),
@@ -50,7 +55,7 @@ const Toolbar = ({ initialData, preview }: ToolbarProps) => {
 
     setIsEditing(true);
     setTimeout(() => {
-      setValue(initialData.title)
+      setValue(initialData.title);
       inputRef.current?.focus();
     }, 0);
   };
@@ -61,31 +66,29 @@ const Toolbar = ({ initialData, preview }: ToolbarProps) => {
     setValue(value);
     update.mutateAsync({
       id: initialData.id,
-      title: value || "Untitled"
+      title: value || "Untitled",
     });
-  }
+  };
 
-  const onKeyDown = (
-    event: React.KeyboardEvent<HTMLTextAreaElement>
-  ) => {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Enter") {
       event.preventDefault();
       disableInput();
     }
-  }
+  };
 
   const onIconSelect = (icon: string) => {
     update.mutate({
       id: initialData.id,
       icon,
-    })
+    });
   };
 
   const onIconRemove = () => {
     removeIcon.mutate({
-      id: initialData.id
-    })
-  }
+      id: initialData.id,
+    });
+  };
 
   return (
     <div className="pl-[54px] group relative">
@@ -107,9 +110,7 @@ const Toolbar = ({ initialData, preview }: ToolbarProps) => {
         </div>
       )}
       {!!initialData.icon && preview && (
-        <p className="text-6xl pt-6">
-          {initialData.icon}
-        </p>
+        <p className="text-6xl pt-6">{initialData.icon}</p>
       )}
       <div className="opacity-0 group-hover:opacity-100 flex items-center gap-x-1 py-4">
         {!initialData.icon && !preview && (
@@ -119,17 +120,31 @@ const Toolbar = ({ initialData, preview }: ToolbarProps) => {
               variant="outline"
               size="sm"
             >
-              <Smile className="size-4 mr-2"/>
+              <Smile className="size-4 mr-2" />
               Add Icon
             </Button>
           </IconPicker>
         )}
         {!initialData.coverImage && !preview && (
-          <Button onClick={() => coverImage.onOpen()} className="text-muted-foreground text-xs" variant="outline" size="sm">
-            <ImageIcon className="size-4 mr-2"/>
+          <Button
+            onClick={() => coverImage.onOpen()}
+            className="text-muted-foreground text-xs"
+            variant="outline"
+            size="sm"
+          >
+            <ImageIcon className="size-4 mr-2" />
             Add cover
           </Button>
         )}
+        <Button
+          onClick={() => generatePage.onOpen()}
+          className="text-muted-foreground text-xs"
+          variant="outline"
+          size="sm"
+        >
+          <LinkIcon className="size-4 mr-2" />
+          Generate Page
+        </Button>
       </div>
       {isEditing && !preview ? (
         <TextareaAutosize

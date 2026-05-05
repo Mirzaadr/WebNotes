@@ -10,7 +10,7 @@
     "build:popup": "vite build --config vite.popup.config.js",
     "build:bg": "vite build --config vite.background.config.js",
     "build:content": "vite build --config vite.content.config.js",
-    "build:all": "npm run build:popup && npm run build:bg && npm run build:content"
+    "build:all": "npm run build:popup && npm run build:bg && npm run build:content && node scripts/build.js"
   },
   "repository": {
     "type": "git",

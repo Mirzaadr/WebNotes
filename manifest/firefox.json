@@ -1,0 +1,12 @@
+{
+  "background": {
+    "scripts": ["assets/background.js"]
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "webnotes@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

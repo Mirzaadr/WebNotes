@@ -11,6 +11,7 @@ export default defineConfig({
         entryFileNames: "assets/background.js"
       }
     },
-    emptyOutDir: false
+    emptyOutDir: false,
+    outDir: "dist/tmp"
   }
 });

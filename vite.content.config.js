@@ -13,6 +13,7 @@ export default defineConfig({
         entryFileNames: "assets/[name].js"
       }
     },
-    emptyOutDir: false
+    emptyOutDir: false,
+    outDir: "dist/tmp"
   }
 });

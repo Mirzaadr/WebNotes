@@ -1,0 +1,40 @@
+{
+  "name": "webnotesextension",
+  "version": "1.0.0",
+  "description": "A lightweight browser extension that extracts article content from any webpage and converts it into clean Markdown.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:vite": "vite build",
+    "build": "npm run build:vite && node scripts/build.js",
+    "build:popup": "vite build --config vite.popup.config.js",
+    "build:bg": "vite build --config vite.background.config.js",
+    "build:content": "vite build --config vite.content.config.js",
+    "build:all": "npm run build:popup && npm run build:bg && npm run build:content"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mirzaadr/WebNotes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Mirzaadr/WebNotes/issues"
+  },
+  "homepage": "https://github.com/Mirzaadr/WebNotes#readme",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@types/mozilla__readability": "^0.4.2",
+    "@types/turndown": "^5.0.6",
+    "@types/webextension-polyfill": "^0.12.5",
+    "turndown": "^7.2.4",
+    "vite": "^8.0.10",
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.33",
+    "@types/chrome": "^0.1.40",
+    "typescript": "^6.0.3"
+  }
+}
